@@ -1,0 +1,15 @@
+# Angular - התעלמות מתיקיות של צד הלקוח
+**/node_modules/
+**/dist/
+**/.angular/
+
+# .NET / Visual Studio - התעלמות מתיקיות של צד השרת
+**/bin/
+**/obj/
+**/.vs/
+**/TestResults/
+
+# קבצי הגדרות מקומיים וסיסמאות
+**.user
+**.suo
+**.env
