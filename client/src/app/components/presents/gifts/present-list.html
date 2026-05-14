@@ -1,0 +1,301 @@
+  <!-- <button type="button" class="btn btn-info ms-3" (click)="viewWinnersReport()">
+    View Winners Report
+  </button> -->
+<!-- כפתור הוספת מתנה -->
+<!-- <div class="d-flex justify-content-end mb-4">
+  <button class="btn btn-pink btn-lg" (click)="addPresent()">➕ הוספת מתנה</button>
+</div> -->
+
+<!-- סינון לפי מספר רוכשים -->
+<!-- <div class="d-flex justify-content-between mb-4">
+  <input [(ngModel)]="minPurchasers" 
+         (ngModelChange)="filterByPurchasers()" 
+         type="number" 
+         placeholder="מינימום רוכשים" 
+         class="form-control w-25" />
+</div> -->
+<!-- רשימת מתנות -->
+<!-- <div class="row g-4">
+  <div class="col-12" *ngFor="let p of gifts$ | async; trackBy: trackById">
+    <div class="card h-100 present-card position-relative"
+         [class.border-selected]="p.id === selectedId"
+         (click)="openEdit(p.id)">
+
+      <!-- כותרת כרטיס המתנה -->
+      <!-- <div class="card-header gradient-header">
+        <h5 class="card-title mb-0 shine-title">{{ p.name }}</h5>
+        <h5  class="card-title mb-0 shine-title">category:{{ p.category?.valueOf }}</h5>
+      </div> -->
+      <!-- <div class="card-header gradient-header">
+        <h5 class="card-title mb-0 shine-title">{{ p.category }}</h5>
+      </div> -->
+
+      <!-- גוף הכרטיס -->
+      <!-- <div class="card-body d-flex flex-column">
+        <p class="card-text mb-3 description">{{ p.description }}</p>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="donor"><i class="bi bi-gift-fill me-1"></i>מעניק: <strong>{{ p.donorId }}</strong></span>
+          <span class="price fw-bold">{{ p.price | currency:'ILS' }}</span>
+        </div>
+
+        <div class="mt-auto d-flex justify-content-between flex-wrap gap-2">
+          <button class="btn btn-outline-primary btn-sm"
+                  (click)="openEdit(p.id); $event.stopPropagation()">✏️ ערוך</button>
+          <button class="btn btn-outline-danger btn-sm"
+                  (click)="delete(p.id); $event.stopPropagation()">❌ מחק</button>
+          <button class="btn btn-outline-success btn-sm"
+                  (click)="drawGift(p.id); $event.stopPropagation()">🎲 הגרלה</button>
+        </div>
+      </div>
+
+      <div class="hover-overlay"></div>
+    </div>
+  </div>
+</div> --> -->
+
+<!-- קומפוננטת עריכה / יצירה -->
+ <!-- <app-present
+  [id]="selectedId"
+  (saved)="saveGift($event)">
+</app-present> -->
+
+<!-- <app-present
+  *ngIf="selectedId >= 0"
+  [id]="selectedId"
+  (saved)="saveGift($event)">
+</app-present> -->
+
+<!-- דוחות זוכים -->
+<!-- <div class="mt-5" *ngIf="winnerReport$ | async as reports">
+  <h4>דוחות זוכים</h4>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>מתנה</th>
+        <th>זוכה</th>
+        <th>תאריך</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of reports">
+        <td>{{ r.giftName }}</td>
+        <td>{{ r.winnerName }}</td>
+        <td>{{ r.winnerEmail }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->
+
+
+
+<!-- 
+
+<div [class.blurred-content]="selectedId >= 0">
+    <button type="button" class="btn-ezar-info" (click)="viewWinnersReport()">
+        View Winners Report
+    </button>
+
+    <div class="d-flex justify-content-end mb-4">
+        <button class="btn-ezar-add" (click)="addPresent()">
+            <i class="bi bi-plus-lg"></i> הוספת מתנה
+        </button>
+    </div>
+
+    <div class="filter-section mb-4">
+        <input [(ngModel)]="minPurchasers" (ngModelChange)="filterByPurchasers()" 
+               type="number" placeholder="מינימום רוכשים" class="ezar-filter-input" />
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12" *ngFor="let p of gifts$ | async; trackBy: trackById">
+            <div class="ezar-gift-card" (click)="openEdit(p.id)">
+                <div class="card-gradient-top">
+                    <span class="category-tag">{{ p.category }}</span>
+                    <h5 class="gift-name">{{ p.name }}</h5>
+                </div>
+                <div class="card-body-ezar">
+                    <p class="gift-desc">{{ p.description }}</p>
+                    <div class="gift-meta">
+                        <span class="donor-name"><i class="bi bi-person-heart"></i> מעניק: {{ p.donorId }}</span>
+                        <span class="gift-price">{{ p.price | currency:'ILS' }}</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-icon edit" (click)="openEdit(p.id); $event.stopPropagation()"><i class="bi bi-pencil"></i></button>
+                        <button class="btn-icon delete" (click)="delete(p.id); $event.stopPropagation()"><i class="bi bi-trash"></i></button>
+                        <button class="btn-icon draw" (click)="drawGift(p.id); $event.stopPropagation()"><i class="bi bi-trophy"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="ezar-backdrop" *ngIf="selectedId >= 0" (click)="closeEdit()">
+    <div class="ezar-modal-card" (click)="$event.stopPropagation()">
+        <button class="ezar-close-x" (click)="closeEdit()">✕</button>
+        <app-present [id]="selectedId" (saved)="saveGift($event)" (cancel)="closeEdit()"></app-present>
+    </div>
+</div> -->
+<!-- <div class="gift-grid">
+  <div class="gift-card-v2" *ngFor="let present of gifts$ | async; trackBy: trackById" (click)="openEdit(present.id)">
+    
+    <div class="card-image-wrapper">
+      <img [src]="'assets/images/' + present.imagePath" class="gift-img-v2" alt="present image">
+    </div>
+
+    <div class="card-details-v2">
+      <h3 class="gift-title-v2">{{ present.name }}</h3>
+      
+      <div class="gift-info-v2">
+        <span class="price-v2">₪{{ present.price }}</span>
+        <span class="donor-name-v2">| {{ present.donorId }}</span>
+      </div> -->
+
+      <!-- <div class="card-actions-v2">
+        <button class="action-link edit" (click)="editPresent(present)">ערוך</button>
+        <button class="action-link delete" (click)="deletePresent(present.id)">מחק</button>
+        <button class="action-link draw" (click)="runLottery(present.id)">הגרלה</button>
+      </div> -->
+      <!-- <div class="card-actions-overlay">
+            <button class="action-btn edit" (click)="openEdit(present.id); $event.stopPropagation()" title="ערוך">
+              ערוך
+              <i class="bi bi-pencil-square"></i>
+            </button>
+            <button class="action-btn delete" (click)="delete(present.id); $event.stopPropagation()" title="מחק">
+              מחק
+              <i class="bi bi-trash"></i>
+            </button>
+            <button class="action-btn draw" (click)="drawGift(present.id); $event.stopPropagation()" title="בצע הגרלה">
+               הגרלה
+              <i class="bi bi-dice-5"></i>
+            </button>
+          </div>
+    </div>
+
+  </div>
+</div> -->
+<div class="ezar-container" [class.blurred-content]="selectedId >= 0">
+  
+  <div class="ezar-toolbar">
+    <button type="button" class="btn-ezar-secondary" (click)="viewWinnersReport()">
+      <i class="bi bi-trophy"></i> דוח זוכים
+    </button>
+
+    <div class="ezar-filter-group">
+      <input [(ngModel)]="minPurchasers" (ngModelChange)="filterByPurchasers()" 
+             type="number" placeholder="סינון לפי מינימום רוכשים" class="ezar-input-search" />
+    </div>
+
+    <button  type="button" class="btn-ezar-secondary" (click)="addPresent()">
+      <i class="bi bi-plus-lg"></i> הוספת מתנה
+    </button>
+  </div>
+
+
+<div class="ezar-modal-backdrop" *ngIf="selectedId >= 0" (click)="closeEdit()">
+  <div class="ezar-modal-content" (click)="$event.stopPropagation()">
+    <button class="modal-close-btn" (click)="closeEdit()">✕</button>
+    <app-present [id]="selectedId" (saved)="saveGift($event)" (cancel)="closeEdit()"></app-present>
+  </div>
+</div>
+<div class="ezar-grid">
+  <div class="ezar-card" *ngFor="let present of gifts$ | async; trackBy: trackById" (click)="openEdit(present.id)">
+    
+    <div class="ezar-card-img-box">
+      <img [src]="'assets/images/' + present.imagePath" alt="present image">
+    </div>
+
+    <div class="ezar-card-content">
+      <h3 class="ezar-card-title">{{ present.name }}</h3>
+      
+      <div class="ezar-card-price">
+        <i class="bi bi-heart-fill"></i> תרומת: {{ present.donorId }}
+        <!-- <span class="price-value">₪{{ present.price }}</span> -->
+        <span class="price-label" *ngIf="present.price"> |₪{{ present.price }}</span>
+      </div>
+
+      <div class="ezar-card-actions">
+        <button class="action-btn" (click)="openEdit(present.id)">ערוך</button>
+        <span class="divider"></span>
+        <button class="action-btn" (click)="delete(present.id)">מחק</button>
+        <span class="divider"></span>
+        <button class="action-btn highlight" (click)="drawGift(present.id)">הגרלה</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+
+  <div class="ezar-grid">
+    <div class="ezar-card-wrapper" *ngFor="let p of gifts$ | async; trackBy: trackById">
+      <div class="ezar-gift-card" (click)="openEdit(p.id)">
+        
+        <div class="card-header-ezar">
+          <!-- <span  *ngIf="p.category!=null" class="category-tag">category:{{ getCategoryName(p.category) }}</span> -->
+          <!-- <span  *ngIf="p.category!=null" class="category-tag">category:{{ p.category}}</span>
+
+          <h3 class="gift-title">{{ p.name }}</h3>
+        </div>
+       
+
+        <div class="card-body-ezar">
+          <p class="gift-description">{{ p.description }}</p>
+          
+          <div class="gift-info-row">
+            <span class="donor-tag">
+              <i class="bi bi-heart-fill"></i> תרומת: {{ p.donorId }}
+            </span>
+             <span class="mt-2" *ngIf="p.imagePath">
+          <img [src]="'assets/images/' + p.imagePath" alt="Gift image" width="150">
+        </span>
+            <span class="price-tag">{{ p.price | currency:'ILS':'symbol':'1.0-0' }}</span>
+          </div>
+
+          <div class="card-actions-overlay">
+            <button class="action-btn edit" (click)="openEdit(p.id); $event.stopPropagation()" title="ערוך">
+              ערוך
+              <i class="bi bi-pencil-square"></i>
+            </button>
+            <button class="action-btn delete" (click)="delete(p.id); $event.stopPropagation()" title="מחק">
+              מחק
+              <i class="bi bi-trash"></i>
+            </button>
+            <button class="action-btn draw" (click)="drawGift(p.id); $event.stopPropagation()" title="בצע הגרלה">
+               הגרלה
+              <i class="bi bi-dice-5"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div> --> -->

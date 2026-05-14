@@ -1,0 +1,122 @@
+
+
+<!-- <div class="diamond-wrapper"> -->
+
+  <!-- TOP BAR -->
+  <!-- <div class="diamond-toolbar">
+
+    <div class="diamond-search">
+      <input type="text"
+             [(ngModel)]="giftName"
+             (ngModelChange)="filterDonorsByGift()"
+             placeholder="חפש לפי שם מתנה">
+    </div>
+
+    <button class="diamond-add"
+            (click)="addDonor()">
+      ✦ ADD DONOR
+    </button>
+
+  </div> -->
+
+
+  <!-- GRID -->
+  <!-- <div class="diamond-grid">
+
+    <div class="diamond-card"
+         *ngFor="let d of donors$ | async; trackBy: trackById"
+         [class.selected]="d.id === selectedId"
+         (click)="openEdit(d.id)">
+
+      <div class="diamond-header">
+        <div class="diamond-name">{{ d.name }}</div>
+        <div class="diamond-id">#{{ d.id }}</div>
+      </div>
+
+      <div class="diamond-body">
+
+        <div class="diamond-info">{{ d.email }}</div>
+        <div class="diamond-info">{{ d.phone }}</div>
+
+        <div class="diamond-gifts" *ngIf="d.id as donorId">
+          <div class="diamond-gift-row"
+               *ngFor="let g of giftsByDonor[donorId]">
+            <span>{{ g.name }}</span>
+            <span class="diamond-price">₪ {{ g.price }}</span>
+          </div>
+        </div>
+
+        <div class="diamond-actions">
+          <button (click)="openEdit(d.id); $event.stopPropagation()">EDIT</button>
+          <button class="danger"
+                  (click)="delete(d.id); $event.stopPropagation()">DELETE</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<app-donor *ngIf="selectedId >= 0"
+           [id]="selectedId"
+           (saved)="saveDonor($event)">
+</app-donor> -->
+<div class="diamond-wrapper container-fluid py-5">
+
+  <div class="diamond-toolbar d-flex justify-content-between align-items-center mb-5 shadow-sm">
+    <div class="diamond-search flex-grow-1 me-4">
+      <input type="text"
+             class="form-control-custom"
+             [(ngModel)]="giftName"
+             (ngModelChange)="filterDonorsByGift()"
+             placeholder="🔍 חפש לפי שם מתנה...">
+    </div>
+
+    <button class="diamond-add-btn" (click)="addDonor()">
+       <span>+</span> הוספת תורם
+    </button>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-xl-3 col-lg-4 col-md-6" *ngFor="let d of donors$ | async; trackBy: trackById">
+      <div class="diamond-card" [class.selected]="d.id === selectedId" (click)="openEdit(d.id)">
+        
+        <div class="diamond-header d-flex justify-content-between">
+          <span class="diamond-id">#{{ d.id }}</span>
+          <div class="donor-initial">{{ d.name.charAt(0) }}</div>
+        </div>
+
+        <div class="diamond-body text-center">
+          <h4 class="diamond-name">{{ d.name }}</h4>
+          <div class="diamond-info-text text-muted mb-1">{{ d.email }}</div>
+          <div class="diamond-info-text fw-bold">{{ d.phone }}</div>
+
+          <div class="diamond-gifts-container mt-3" *ngIf="d.id as donorId">
+            <p class="gifts-label">מתנות שנתרמו:</p>
+            <div class="diamond-gifts-list">
+              <div class="diamond-gift-tag" *ngFor="let g of giftsByDonor[donorId]">
+                {{ g.name }} <span class="tag-price">₪{{ g.price }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="diamond-actions mt-4 d-flex gap-2">
+            <button class="btn-edit flex-grow-1" (click)="openEdit(d.id); $event.stopPropagation()">עריכה</button>
+            <button class="btn-delete" (click)="delete(d.id); $event.stopPropagation()">
+              🗑️
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-donor *ngIf="selectedId >= 0"
+           [id]="selectedId"
+           (saved)="saveDonor($event)">
+</app-donor>

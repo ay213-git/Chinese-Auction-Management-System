@@ -1,0 +1,109 @@
+/* עיצוב כללי לסרגל הניווט */
+.navbar {
+    background-color: white !important;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05); /* צל עדין מאוד */
+    padding: 15px 40px !important;
+    direction: rtl; /* התאמה לעברית */
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* עיצוב הלוגו/מותג */
+.navbar-brand {
+    font-weight: 900;
+    color: #e31e24 !important; /* אדום עזר מציון */
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+/* עיצוב הקישורים */
+.nav-link {
+    color: #444 !important;
+    font-weight: 700;
+    margin: 0 10px;
+    position: relative;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+}
+
+/* אפקט קו תחתון ב-Hover */
+.nav-link:hover {
+    color: #e31e24 !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #e31e24;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* עיצוב כפתור התנתקות (מעוגל) */
+.btn-outline-secondary {
+    border: 2px solid #eee !important;
+    border-radius: 50px !important; /* כפתור עגול כמו באתר */
+    padding: 8px 25px !important;
+    font-weight: 700 !important;
+    color: #666 !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #f8f8f8 !important;
+    border-color: #ddd !important;
+    color: #333 !important;
+}
+
+/* טיפול ב-ng-container וברווחים */
+.navbar-nav {
+    align-items: center;
+}
+
+/* התאמה למובייל */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-top: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .nav-link {
+        margin: 10px 0;
+    }
+}
+/* עיצוב גלובלי להתראות באתר */
+.custom-alert {
+  position: fixed;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999; /* מעל הכל, כולל מודאלים */
+  background: white;
+  padding: 16px 35px;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-right: 6px solid #cc0000; /* האדום שלך */
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  min-width: fit-content;
+  white-space: nowrap;
+  
+  /* הנפשה חלקה */
+  animation: alertFadeIn 0.4s ease-out;
+}
+
+@keyframes alertFadeIn {
+  from { opacity: 0; transform: translate(-50%, -20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

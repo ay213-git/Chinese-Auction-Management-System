@@ -1,0 +1,328 @@
+// // /* רקע דמוי Gradient לכרטיס */
+// // .card-header.gradient-header {
+// //   background: linear-gradient(90deg, rgba(252, 70, 107, 1) 0%, rgba(253, 29, 29, 1) 100%);
+// //   color: white;
+// //   padding: 10px 20px;
+// //   text-align: center;
+// //   border-radius: 8px;
+// // }
+
+// // /* כותרת זוהרת */
+// // .shine-title {
+// //   animation: shine 2s infinite linear;
+// // }
+
+// // @keyframes shine {
+// //   0% {
+// //     text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6), 0 0 30px rgba(255, 255, 255, 0.4);
+// //   }
+// //   100% {
+// //     text-shadow: 0 0 30px rgba(255, 255, 255, 1), 0 0 60px rgba(255, 255, 255, 0.8), 0 0 100px rgba(255, 255, 255, 0.6);
+// //   }
+// // }
+
+// // /* כרטיס עם אפקט צללים */
+// // .present-card {
+// //   border-radius: 15px;
+// //   box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+// //   transition: all 0.3s ease;
+// //   cursor: pointer;
+// //   overflow: hidden;
+// // }
+
+// // /* שינוי צבעים ואפקטים בזמן ריחוף */
+// // .present-card:hover {
+// //   transform: translateY(-10px);
+// //   box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.2);
+// // }
+
+// // /* רקע לריחוף על הכרטיס */
+// // .hover-overlay {
+// //   position: absolute;
+// //   top: 0;
+// //   left: 0;
+// //   right: 0;
+// //   bottom: 0;
+// //   background: rgba(0, 0, 0, 0.3);
+// //   transition: opacity 0.3s ease;
+// //   opacity: 0;
+// //   border-radius: 15px;
+// // }
+
+// // .present-card:hover .hover-overlay {
+// //   opacity: 1;
+// // }
+
+// // /* עיצוב המחיר */
+// // .price {
+// //   font-size: 1.25rem;
+// //   color: #ff7f50;
+// // }
+
+// // /* תיאור */
+// // .description {
+// //   font-size: 1rem;
+// //   color: #333;
+// //   text-align: justify;
+// // }
+
+// // /* סגנון לבחירת הקטגוריה */
+// // .select {
+// //   border-radius: 10px;
+// //   border: 1px solid #ccc;
+// //   padding: 10px;
+// //   font-size: 1rem;
+// //   background-color: #f9f9f9;
+// // }
+
+// // /* גבולות קלים לכל אלמנט */
+// // .mb-3 {
+// //   margin-bottom: 1rem;
+// // }
+// /* עיצוב לבחירת קטגוריה */
+// .custom-select {
+//   border-radius: 10px;
+//   background-color: #f0f0f0;
+//   border: 1px solid #ddd;
+//   padding: 10px 15px;
+//   font-size: 1.1rem;
+//   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+//   transition: all 0.3s ease;
+// }
+
+// .custom-select:focus {
+//   border-color: #007bff;
+//   box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+// }
+
+// /* כותרת הכרטיס עם גרדיאנט */
+// .card-header.gradient-header {
+//   background: linear-gradient(90deg, rgba(252, 70, 107, 1) 0%, rgba(253, 29, 29, 1) 100%);
+//   color: white;
+//   padding: 20px;
+//   border-radius: 10px 10px 0 0;
+//   text-align: center;
+//   font-size: 1.25rem;
+// }
+
+// /* כרטיסי המתנות */
+// .present-card {
+//   border-radius: 15px;
+//   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+//   overflow: hidden;
+//   transition: all 0.3s ease;
+//   cursor: pointer;
+// }
+
+// .present-card:hover {
+//   transform: translateY(-10px);
+//   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+// }
+
+// /* אפקט ריחוף על הכרטיס */
+// .hover-overlay {
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   right: 0;
+//   bottom: 0;
+//   background: rgba(0, 0, 0, 0.3);
+//   transition: opacity 0.3s ease;
+//   opacity: 0;
+//   border-radius: 15px;
+// }
+
+// .present-card:hover .hover-overlay {
+//   opacity: 1;
+// }
+
+// /* כותרת הכרטיס זוהרת */
+// .shine-title {
+//   animation: shine 2s infinite linear;
+// }
+
+// @keyframes shine {
+//   0% {
+//     text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 255, 255, 0.6), 0 0 30px rgba(255, 255, 255, 0.4);
+//   }
+//   100% {
+//     text-shadow: 0 0 30px rgba(255, 255, 255, 1), 0 0 60px rgba(255, 255, 255, 0.8), 0 0 100px rgba(255, 255, 255, 0.6);
+//   }
+// }
+
+// /* תיאור המחיר */
+// .price {
+//   font-size: 1.25rem;
+//   color: #ff7f50;
+// }
+
+// /* תיאור */
+// .description {
+//   font-size: 1rem;
+//   color: #333;
+//   text-align: justify;
+// }
+
+// /* שולי תפריט קטגוריות */
+// .mb-3 {
+//   margin-bottom: 1.5rem;
+// }
+
+// /* תמיכה בעיצוב ריספונסיבי */
+// @media (max-width: 768px) {
+//   .custom-select {
+//     font-size: 1rem;
+//   }
+//   .present-card {
+//     margin-bottom: 20px;
+//   }
+// }
+$primary-red:#8b1313;
+$soft-bg: #fdfaf7; // צבע רקע שמנת עדין כמו בתמונה
+$text-dark: #2c2c2c;
+
+.gift-card {
+  background: #fff;
+  border-radius: 20px; // פינות מעוגלות מאוד כמו בעיצוב החדש
+  overflow: hidden;
+  border: 1px solid #eee;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    
+    .gift-img { transform: scale(1.05); }
+  }
+}
+
+.gift-image-wrapper {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+  background: #f9f9f9;
+
+  .gift-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+}
+
+.gift-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 5px 15px;
+  border-radius: 50px;
+  font-weight: bold;
+  color: $primary-red;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.gift-content {
+  padding: 20px;
+  flex-grow: 1;
+
+  .gift-title {
+    font-weight: 800;
+    color: $text-dark;
+    margin-bottom: 10px;
+  }
+  
+  .gift-description {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}
+
+.gift-footer {
+  background: $soft-bg;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #f1e9e0;
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid #dcd1c4;
+  border-radius: 50px;
+  padding: 4px 12px;
+  background: #fff;
+
+  .qty-btn {
+    border: none;
+    background: transparent;
+    font-size: 1.2rem;
+    color: $primary-red;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .qty-val { font-weight: bold; min-width: 20px; text-align: center; }
+}
+
+.category-select {
+  border-radius: 50px;
+  border: 1px solid #ddd;
+  padding-right: 40px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.gift-footer {
+  background: $soft-bg;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #f1e9e0;
+
+  .btn-add-to-cart {
+    background-color: #ffffff;
+    color: $primary-red;
+    border: 1px solid #e0d5c8; // גבול עדין כמו בתמונות
+    border-radius: 50px;       // צורת גלולה מושלמת
+    padding: 8px 24px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $primary-red;
+      color: #ffffff;
+      transform: scale(1.05); // הגדלה קלה בריחוף
+      box-shadow: 0 5px 15px rgba($primary-red, 0.3);
+      border-color: $primary-red;
+    }
+
+    &:active {
+      transform: scale(0.95); // אפקט לחיצה (פידבק למשתמש)
+    }
+
+    .bi {
+      font-size: 1.1rem;
+    }
+  }
+}

@@ -1,0 +1,167 @@
+<!-- <div class="container my-5">
+  <div class="premium-form-wrapper mb-4 p-5 rounded shadow-lg">
+    <form [formGroup]="frmTask">
+      <div class="row g-4"> -->
+        <!-- ID -->
+        <!-- <div class="col-md-3">
+          <label class="form-label fw-bold">Id</label>
+          <input type="number" class="form-control form-control-lg" formControlName="id" placeholder="ID">
+        </div> -->
+
+        <!-- Name -->
+        <!-- <div class="col-md-5">
+          <label class="form-label fw-bold">Donor Name</label>
+          <input type="text" class="form-control form-control-lg" formControlName="name" placeholder="Full name">
+          
+          <div class="text-danger small mt-1" *ngIf="frmTask.controls['name'].touched && frmTask.controls['name'].errors?.['required']">
+            Required field
+          </div>
+          
+          <div class="text-danger small mt-1" *ngIf="frmTask.controls['name'].touched && frmTask.controls['name'].errors?.['minlength']">
+            Must be at least 2 characters
+          </div>
+          
+          <div class="text-danger small mt-1" *ngIf="frmTask.controls['name'].touched && frmTask.controls['name'].errors?.['pattern']">
+            Name can only contain letters
+          </div>
+        </div> -->
+
+        <!-- Email -->
+        <!-- <div class="col-md-4">
+          <label class="form-label fw-bold">Email</label>
+          <input type="email" class="form-control form-control-lg" formControlName="email" placeholder="Email address">
+
+          <div class="text-danger small mt-1" *ngIf="frmTask.controls['email'].touched && frmTask.controls['email'].errors?.['required']">
+            Required field
+          </div>
+
+          <div class="text-danger small mt-1" *ngIf="frmTask.controls['email'].touched && frmTask.controls['email'].errors?.['email']">
+            Invalid email address format
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <!-- <div class="col-md-3">
+          <label class="form-label fw-bold">Phone</label>
+          <input type="text" class="form-control form-control-lg" formControlName="phone" placeholder="Phone number">
+
+          <div class="text-danger small mt-1" *ngIf="frmTask.controls['phone'].touched && frmTask.controls['phone'].errors?.['required']">
+            Required field
+          </div>
+
+          <div class="text-danger small mt-1" *ngIf="frmTask.controls['phone'].touched && frmTask.controls['phone'].errors?.['pattern']">
+            Invalid phone number (must be 10 digits starting with 05)
+          </div>
+        </div>
+      </div>
+      
+      <div class="d-flex justify-content-end mt-4">
+        <button type="button" class="btn btn-primary btn-lg" (click)="saveTask()" [disabled]="frmTask.invalid">
+          💾 Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div> --> -->
+<div class="donor-modal-overlay" *ngIf="id !== -1">
+  
+  <div class="premium-donor-card shadow-lg">
+    
+    <button type="button" class="btn-close-modal" (click)="id = -1">✕</button>
+
+    <div class="text-center mb-4">
+      <h2 class="title-premium">עריכת פרטי תורם</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <form [formGroup]="frmTask">
+      <div class="row g-4">
+        <div class="col-md-3">
+           <label class="premium-label">Id</label>
+           <input type="number" class="premium-input readonly-style" formControlName="id" readonly>
+        </div>
+        </div>
+      
+      <div class="d-flex justify-content-center gap-3 mt-5">
+        <button type="button" class="btn-ezar-cancel" (click)="id = -1">ביטול</button>
+        
+        <button type="button" class="btn-premium-save" (click)="saveTask()" [disabled]="frmTask.invalid">
+          💾 Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+
+<div class="donor-modal-overlay"  *ngIf="id !== -1">
+  
+  
+  <div class="premium-donor-card shadow-lg" >
+    
+    <button type="button" class="btn-close-modal" (click)="id = -1">✕</button>
+
+    <div class="text-center mb-4">
+      <h2 class="title-premium">עריכת פרטי תורם</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <form [formGroup]="frmTask">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <label class="premium-label">Id</label>
+          <input type="number" class="premium-input readonly-style" formControlName="id" placeholder="ID" readonly>
+        </div>
+
+        <div class="col-md-5">
+          <label class="premium-label">Donor Name</label>
+          <input type="text" class="premium-input" formControlName="name" placeholder="Full name">
+          
+          <div class="text-danger-premium" *ngIf="frmTask.controls['name'].touched && frmTask.controls['name'].errors?.['required']">
+            Required field
+          </div>
+          <div class="text-danger-premium" *ngIf="frmTask.controls['name'].touched && frmTask.controls['name'].errors?.['minlength']">
+            Must be at least 2 characters
+          </div>
+          <div class="text-danger-premium" *ngIf="frmTask.controls['name'].touched && frmTask.controls['name'].errors?.['pattern']">
+            Name can only contain letters
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="premium-label">Email</label>
+          <input type="email" class="premium-input" formControlName="email" placeholder="Email address">
+
+          <div class="text-danger-premium" *ngIf="frmTask.controls['email'].touched && frmTask.controls['email'].errors?.['required']">
+            Required field
+          </div>
+          <div class="text-danger-premium" *ngIf="frmTask.controls['email'].touched && frmTask.controls['email'].errors?.['email']">
+            Invalid email address format
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <label class="premium-label">Phone</label>
+          <input type="text" class="premium-input" formControlName="phone" placeholder="Phone number">
+
+          <div class="text-danger-premium" *ngIf="frmTask.controls['phone'].touched && frmTask.controls['phone'].errors?.['required']">
+            Required field
+          </div>
+          <div class="text-danger-premium" *ngIf="frmTask.controls['phone'].touched && frmTask.controls['phone'].errors?.['pattern']">
+            Invalid phone number (must be 10 digits starting with 05)
+          </div>
+        </div>
+      </div>
+      
+      <div class="d-flex justify-content-center gap-3 mt-5">
+
+        <button type="button" class="btn-premium-cancel" (click)="resetForm()">Cancel</button>
+        <button type="button" class="btn-premium-save" (click)="saveTask()" [disabled]="frmTask.invalid">
+          💾 Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

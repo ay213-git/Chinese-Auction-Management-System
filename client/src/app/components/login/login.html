@@ -1,0 +1,56 @@
+<!-- 
+<div class="form-container">
+  <form>
+    <div class="input-group">
+      <label for="email">email:</label>
+      <input id="email" name="email" type="text" [(ngModel)]="email" placeholder="Enter your email" />
+    </div>
+    <div class="input-group">
+      <label for="password">Password:</label>
+      <input id="password" name="password" type="password" [(ngModel)]="password" placeholder="Enter your password" />
+    </div>
+    <button class="btn-submit" (click)="login()">Login</button>
+  </form>
+</div> -->
+<div class="login-page-container">
+  <div class="background-decor">
+    <div class="pattern-dots"></div>
+    <div class="soft-glow"></div>
+  </div>
+
+  <div class="auth-card shadow-lg">
+    <div class="inner-dashed-border">
+      <div class="auth-body text-center">
+        <h1 class="auth-title">היי, טוב לראות אותך!</h1>
+
+        <form (ngSubmit)="login()">
+         
+
+          <div class="form-group mb-3">
+            <input 
+              id="email" 
+              name="email" 
+              type="email" 
+              [(ngModel)]="email" 
+              class="form-control custom-control" 
+              placeholder="מס' תעודת זהות / אימייל">
+          </div>
+
+          <div class="form-group mb-4">
+            <input 
+              id="password" 
+              name="password" 
+              type="password" 
+              [(ngModel)]="password" 
+              class="form-control custom-control" 
+              placeholder="סיסמה">
+          </div>
+
+          <button type="submit" class="btn-primary-action">
+            בוא/י נתחיל
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

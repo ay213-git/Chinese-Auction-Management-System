@@ -1,0 +1,126 @@
+<!-- <p>winners-report works!</p>
+<div class="container my-5">
+  <h3 class="text-center">Gift Winners Report</h3>
+  <div *ngIf="winnerReport$ | async as report">
+    <table class="table table-bordered mt-4">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Gift Name</th>
+          <th>Winner Name</th>
+          <th>Total Income</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let winner of report; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ winner.giftName }}</td>
+          <td>{{ winner.winnerName }}</td>
+          <td>{{ winner.winnerEmail }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div> -->
+<div class="container my-5 fade-in">
+  <div class="report-main-card shadow-lg">
+    
+    <div class="report-header-premium d-flex flex-column align-items-center text-center">
+      <div class="header-icon-top mb-2">
+        <i class="bi bi-award-fill gold-text"></i>
+      </div>
+      <h2 class="premium-title">דוח זוכי מתנות</h2>
+      <div class="gold-accent-line mx-auto"></div>
+    </div>
+
+    <div *ngIf="winnerReport$ | async as report" class="report-body">
+      <div class="table-container-custom">
+        <table class="table custom-premium-table mb-0">
+          <thead>
+            <tr>
+              <th class="text-center">#</th>
+              <th>מתנה</th>
+              <th>שם הזוכה</th>
+              <th>פרטי קשר</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let winner of report; let i = index" class="winner-row">
+              <td class="text-center">
+                <span class="index-badge" [class.top-winner]="i < 3">{{ i + 1 }}</span>
+              </td>
+              <td>
+                <div class="d-flex align-items-center">
+                  <div class="gift-icon-wrapper">
+                    <i class="bi bi-gift"></i>
+                  </div>
+                  <span class="gift-name-text">{{ winner.giftName }}</span>
+                </div>
+              </td>
+              <td><span class="winner-name-highlight">{{ winner.winnerName }}</span></td>
+              <td>
+                <div class="contact-info-pill">
+                  <i class="bi bi-envelope-at me-2"></i>
+                  {{ winner.winnerEmail }}
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- <div class="container my-5 fade-in">
+  <div class="report-main-card shadow-lg">
+    
+    <div class="report-header-premium d-flex justify-content-between align-items-center">
+      <div class="header-text-group">
+        <h2 class="premium-title">דוח זוכי מתנות</h2>
+        <div class="gold-accent-line"></div>
+      </div>
+      <div class="header-icon">
+        <i class="bi bi-award-fill"></i>
+      </div>
+    </div>
+
+    <div *ngIf="winnerReport$ | async as report" class="report-body">
+      <div class="table-responsive">
+        <table class="table custom-premium-table">
+          <thead>
+            <tr>
+              <th class="text-center">#</th>
+              <th>מתנה</th>
+              <th>שם הזוכה</th>
+              <th>פרטי קשר</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let winner of report; let i = index" class="winner-row">
+              <td class="text-center">
+                <span class="index-badge">{{ i + 1 }}</span>
+              </td>
+              <td class="gift-cell">
+                <div class="d-flex align-items-center">
+                  <div class="gift-icon-wrapper">
+                    <i class="bi bi-gift"></i>
+                  </div>
+                  <span class="gift-name-text">{{ winner.giftName }}</span>
+                </div>
+              </td>
+              <td>
+                <span class="winner-name-highlight">{{ winner.winnerName }}</span>
+              </td>
+              <td>
+                <div class="contact-info-pill">
+                  <i class="bi bi-envelope-at me-2"></i>
+                  {{ winner.winnerEmail }}
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div> -->

@@ -1,0 +1,308 @@
+
+<div class="container mt-5 py-4">
+  <div class="d-flex justify-content-center gap-3 mb-5">
+    <button class="nav-tab" (click)="loadDrafts()" [class.active]="view === 'drafts'">
+      <i class="bi bi-cart3"></i> 🛒 הסל שלי
+    </button>
+    <button class="nav-tab" (click)="loadConfirmed()" [class.active]="view === 'confirmed'">
+      <i class="bi bi-clock-history"></i> 📜 היסטוריית רכישות
+    </button>
+  </div>
+
+  <div *ngIf="view === 'drafts'" class="fade-in">
+    <div class="cart-header d-none d-md-grid mb-3">
+      <span>פריט</span>
+      <span>כמות</span>
+      <span class="text-center">פעולות</span>
+    </div>
+    
+
+    <div *ngFor="let p of drafts$ | async; trackBy: trackById" class="purchase-card shadow-sm mb-3">
+      <div class="card-grid-layout">
+        <div class="d-flex align-items-center gap-3">
+          <div class="custom-checkbox">
+            <input type="checkbox" [(ngModel)]="selectedPurchases[p.id!]" [id]="'check-' + p.id" />
+            <label [for]="'check-' + p.id"></label>
+          </div>
+          <div class="gift-info">
+            <span class="gift-label">מתנה מזהה:</span>
+            <span class="gift-value">{{ p.giftId }}</span>
+          </div>
+        </div>
+
+        <div class="quantity-wrapper">
+          <input type="number" [(ngModel)]="p.quantity" min="1" class="qty-input" />
+        </div>
+
+        <div class="actions-group">
+          <!-- <button class="btn-action confirm" (click)="confirm(p.id!)" title="אשר רכישה">
+            <i class="bi bi-check-lg"></i> אישור
+          </button> -->
+          <button class="btn-action update" (click)="update(p)" title="עדכן כמות">
+            <i class="bi bi-arrow-repeat"></i> עדכן
+          </button>
+          <button class="btn-action delete" (click)="delete(p.id!)" title="מחק">
+            <i class="bi bi-trash"></i>מחק
+          </button>
+        </div>
+        
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+      <button class="btn-main-confirm" (click)="confirmSelected()">
+        ✅ אישור כל הפריטים המסומנים
+      </button>
+    </div>
+  </div>
+  <div *ngIf="view === 'confirmed'" class="fade-in">
+  <div *ngFor="let date of getConfirmedDates()" class="history-group-card mb-4">
+    
+    <div class="history-header d-flex justify-content-between align-items-center">
+      <div class="date-info">
+        <i class="bi bi-calendar-check-fill ms-2 gold-text"></i>
+        <span class="date-label">רכישות מתאריך:</span>
+        <span class="date-value">{{ date }}</span>
+      </div>
+      <span class="item-count-badge">{{ groupedConfirmed[date].length }} פריטים</span>
+    </div>
+
+    <div class="history-body">
+      <div *ngFor="let p of groupedConfirmed[date]" class="history-item d-flex justify-content-between align-items-center">
+        
+        <div class="d-flex align-items-center">
+          <div class="icon-box">
+            <span class="gift-icon">🎁</span>
+          </div>
+          <div class="gift-details">
+            <div class="gift-title">מתנה מזהה: <span class="highlight">{{ p.giftId }}</span></div>
+            <div class="gift-meta">
+              <span class="meta-item"><i class="bi bi-ticket-perforated"></i> {{ p.quantity }} כרטיסים</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-status text-end">
+          <div class="time-stamp">
+            <i class="bi bi-clock-history"></i> {{ p.confirmedDate | date: 'HH:mm' }}
+          </div>
+          <div class="status-verified"><i class="bi bi-patch-check-fill"></i> רכישה מאושרת</div>
+        </div>
+
+      </div>
+    </div>
+    
+
+  </div>
+</div>
+  <!-- <div *ngIf="view === 'confirmed'" class="fade-in">
+  <div *ngFor="let date of getConfirmedDates()" class="history-group-card shadow-sm mb-4">
+    
+    <div class="history-header d-flex justify-content-between align-items-center">
+      <span class="date-badge"><i class="bi bi-calendar3 me-2"></i>רכישה מתאריך: {{ date }}</span>
+      <span class="item-count">{{ groupedConfirmed[date].length }} מתנות</span>
+    </div>
+
+    <div class="history-body">
+      <div *ngFor="let p of groupedConfirmed[date]" class="history-item d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <span class="gift-icon">🎁</span>
+          <div class="ms-3">
+            <div class="gift-name">מתנה מזהה: {{ p.giftId }}</div>
+            <div class="gift-qty text-muted small">כמות: {{ p.quantity }} כרטיסים</div>
+          </div>
+        </div>
+        <div class="confirmation-time text-muted small">
+          <i class="bi bi-clock"></i> {{ p.confirmedDate | date: 'HH:mm' }}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div> -->
+<!-- 
+  <div *ngIf="view === 'confirmed'" class="fade-in">
+    <div *ngFor="let p of confirmed$ | async; trackBy: trackById" class="purchase-card confirmed shadow-sm mb-2">
+      <div class="d-flex justify-content-between align-items-center w-100 px-3">
+        <div>
+          <span class="fw-bold text-dark">🎁 מתנה: {{ p.giftId }}</span>
+          <span class="mx-3 text-muted">|</span>
+          <span class="text-muted">כמות: {{ p.quantity }}</span>
+        </div>
+        <div class="text-success fw-medium">
+          <i class="bi bi-calendar-check"></i> אושר בתאריך: {{ p.confirmedDate | date: 'dd/MM/yyyy HH:mm' }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="donor-modal-overlay" *ngIf="showCheckout">
+  <div class="premium-donor-card shadow-lg fade-in payment-card">
+    <button type="button" class="btn-close-modal" (click)="showCheckout = false">✕</button>
+
+    <div class="text-center mb-4">
+      <h2 class="title-premium">💳 תשלום מאובטח</h2>
+      <div class="gold-divider"></div>
+      <p class="text-muted small">הפרטים מוצפנים ומאובטחים</p>
+    </div>
+
+    <form [formGroup]="checkoutForm">
+      <div class="row g-3">
+        
+        <div class="col-12">
+          <label class="premium-label">שם בעל הכרטיס</label>
+          <input type="text" class="premium-input" formControlName="cardName" placeholder="ישראל ישראלי">
+          <div class="text-danger-premium" *ngIf="checkoutForm.get('cardName')?.touched && checkoutForm.get('cardName')?.invalid">
+            <small *ngIf="checkoutForm.get('cardName')?.errors?.['required']">שם בעל הכרטיס הוא שדה חובה</small>
+            <small *ngIf="checkoutForm.get('cardName')?.errors?.['minlength']">השם חייב להכיל לפחות 2 תווים</small>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="premium-label">מספר כרטיס אשראי</label>
+          <div class="input-with-icon">
+            <input type="text" class="premium-input" formControlName="cardNumber" maxlength="16" placeholder="16 ספרות ללא רווחים">
+            <i class="bi bi-credit-card-2-front"></i>
+          </div>
+          <div class="text-danger-premium" *ngIf="checkoutForm.get('cardNumber')?.touched && checkoutForm.get('cardNumber')?.invalid">
+            <small *ngIf="checkoutForm.get('cardNumber')?.errors?.['required']">מספר כרטיס הוא חובה</small>
+            <small *ngIf="checkoutForm.get('cardNumber')?.errors?.['pattern']">יש להזין 16 ספרות בדיוק</small>
+          </div>
+        </div>
+
+        <div class="col-6">
+          <label class="premium-label">תוקף (MM/YY)</label>
+          <input type="text" class="premium-input" formControlName="expiry" maxlength="5" placeholder="05/28">
+          <div class="text-danger-premium" *ngIf="checkoutForm.get('expiry')?.touched && checkoutForm.get('expiry')?.invalid">
+            <small *ngIf="checkoutForm.get('expiry')?.errors?.['required']">חובה</small>
+            <small *ngIf="checkoutForm.get('expiry')?.errors?.['pattern']">פורמט לא תקין (MM/YY)</small>
+          </div>
+        </div>
+
+        <div class="col-6">
+          <label class="premium-label">CVV</label>
+          <input type="text" class="premium-input" formControlName="cvv" maxlength="4" placeholder="123">
+          <div class="text-danger-premium" *ngIf="checkoutForm.get('cvv')?.touched && checkoutForm.get('cvv')?.invalid">
+            <small *ngIf="checkoutForm.get('cvv')?.errors?.['required']">חובה</small>
+            <small *ngIf="checkoutForm.get('cvv')?.errors?.['pattern']">3-4 ספרות</small>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="premium-label">תעודת זהות של בעל הכרטיס</label>
+          <input type="text" class="premium-input" formControlName="idNumber" maxlength="9" placeholder="000000000">
+          <div class="text-danger-premium" *ngIf="checkoutForm.get('idNumber')?.touched && checkoutForm.get('idNumber')?.invalid">
+            <small *ngIf="checkoutForm.get('idNumber')?.errors?.['required']">תעודת זהות היא חובה</small>
+            <small *ngIf="checkoutForm.get('idNumber')?.errors?.['pattern']">ת"ז חייבת להכיל 9 ספרות</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column align-items-center gap-3 mt-4">
+        <button type="button" class="btn-premium-save w-100" (click)="completePurchase()" [disabled]="checkoutForm.invalid">
+           בצע תשלום מאובטח <i class="bi bi-shield-lock-fill ms-2"></i>
+        </button>
+        <button type="button" class="btn-text-only" (click)="showCheckout = false">חזור לסל הרכישות</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- 
+<div class="donor-modal-overlay" *ngIf="showCheckout">
+  <div class="premium-donor-card shadow-lg fade-in payment-card">
+    <button type="button" class="btn-close-modal" (click)="showCheckout = false">✕</button>
+
+    <div class="text-center mb-4">
+      <h2 class="title-premium">💳 תשלום מאובטח</h2>
+      <div class="gold-divider"></div>
+      <p class="text-muted small">הפרטים מוצפנים ולא נשמרים במערכת</p>
+    </div>
+
+    <form [formGroup]="checkoutForm">
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="premium-label">שם בעל הכרטיס</label>
+          <input type="text" class="premium-input" formControlName="cardName" placeholder="ישראל ישראלי">
+        </div>
+
+        <div class="col-12">
+          <label class="premium-label">מספר כרטיס אשראי</label>
+          <div class="input-with-icon">
+            <input type="text" class="premium-input" formControlName="cardNumber" maxlength="16" placeholder="**** **** **** ****">
+            <i class="bi bi-credit-card-2-front"></i>
+          </div>
+        </div>
+
+        <div class="col-6">
+          <label class="premium-label">תוקף (MM/YY)</label>
+          <input type="text" class="premium-input" formControlName="expiry" maxlength="5" placeholder="05/28">
+        </div>
+        <div class="col-6">
+          <label class="premium-label">CVV</label>
+          <input type="text" class="premium-input" formControlName="cvv" maxlength="4" placeholder="123">
+        </div>
+
+        <div class="col-12">
+          <label class="premium-label">תעודת זהות של בעל הכרטיס</label>
+          <input type="text" class="premium-input" formControlName="idNumber" maxlength="9" placeholder="000000000">
+        </div>
+      </div>
+
+      <div class="d-flex flex-column align-items-center gap-3 mt-4">
+        <button type="button" class="btn-premium-save w-100" (click)="completePurchase()" [disabled]="checkoutForm.invalid">
+           בצע תשלום מאובטח <i class="bi bi-shield-lock-fill ms-2"></i>
+        </button>
+        <button type="button" class="btn-text-only" (click)="showCheckout = false">חזור לסל הרכישות</button>
+      </div>
+    </form>
+  </div>
+</div> -->
+<!-- <div class="container mt-5 py-4">
+  </div> -->
+
+<!-- <div class="donor-modal-overlay" *ngIf="showCheckout">
+  <div class="premium-donor-card shadow-lg fade-in">
+    <button type="button" class="btn-close-modal" (click)="showCheckout = false">✕</button>
+
+    <div class="text-center mb-4">
+      <h2 class="title-premium">השלמת פרטי רכישה</h2>
+      <div class="gold-divider"></div>
+      <p class="text-muted">אנא מלא את פרטיך כדי שנוכל לשייך את התרומה</p>
+    </div>
+
+    <form [formGroup]="checkoutForm">
+      <div class="row g-4">
+        <div class="col-md-12">
+          <label class="premium-label">שם מלא</label>
+          <input type="text" class="premium-input" formControlName="name" placeholder="ישראל ישראלי">
+          <div class="text-danger-premium" *ngIf="checkoutForm.get('name')?.touched && checkoutForm.get('name')?.invalid">שם תקין הוא חובה</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="premium-label">אימייל</label>
+          <input type="email" class="premium-input" formControlName="email" placeholder="example@mail.com">
+        </div>
+
+        <div class="col-md-6">
+          <label class="premium-label">טלפון</label>
+          <input type="text" class="premium-input" formControlName="phone" placeholder="050-0000000">
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-center gap-3 mt-5">
+        <button type="button" class="btn-premium-cancel" (click)="showCheckout = false">ביטול</button>
+        <button type="button" class="btn-premium-save" (click)="completePurchase()" [disabled]="checkoutForm.invalid">
+           אישור וביצוע רכישה 🚀
+        </button>
+      </div>
+    </form>
+  </div>
+</div> -->
+
+<!-- <div class="custom-alert fade-in" *ngIf="alertMessage">
+  <div class="alert-content">
+    <i class="bi bi-info-circle me-2"></i>
+    {{ alertMessage }}
+  </div> -->
+<!-- </div> -->

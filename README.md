@@ -1,7 +1,7 @@
-🎟️ Chinese Auction Management System
+Chinese Auction Management System
 A comprehensive Full-Stack application designed to manage a Chinese Auction event. The system provides a seamless experience for both administrators (managing the event) and customers (participating in the auction).
 
-🚀 Technologies Used
+Technologies Used
 Backend (.NET Web API)
 C# / .NET Core Web API
 
@@ -28,8 +28,8 @@ Validation: Robust client-side and server-side data validation.
 
 User Interface: Clean, intuitive, and responsive design.
 
-🛠️ Key Features
-👨‍💼 Admin Portal (Manager)
+Key Features
+Admin Portal (Manager)
 Secure Authentication: Access restricted to predefined managers in the database.
 
 Donor Management: Complete CRUD (Create, Read, Update, Delete) operations for donors, including tracking their specific contributions.
@@ -44,7 +44,7 @@ Generated reports for winners and total event revenue.
 
 Bonus Feature: Automatic email notifications to lottery winners.
 
-👤 Customer Portal
+Customer Portal
 User Registration: Secure signup and login process with data validation.
 
 Gift Gallery: Browse all available gifts with filtering options by category and price.
@@ -55,7 +55,7 @@ Full flexibility to edit/remove items during the draft phase.
 
 Results Transparency: Once the lottery is finalized, users can view winners for every item, and further purchases are disabled.
 
-📂 Project Structure (Layers)
+Project Structure (Layers)
 The backend is built with a clear separation of layers:
 
 API Layer: Controllers and Middleware.
@@ -66,9 +66,9 @@ DAL (Data Access Layer): Repository pattern and DB Context.
 
 Entities/Models: Database models and DTOs.
 
-📸 Screenshots
+Screenshots
 
-⚙️ How to Run
+How to Run
 Backend:
 
 Update the connection string in appsettings.json.
@@ -85,5 +85,5 @@ Run npm install.
 
 Run ng serve to view the application in your browser.
 
-💡 Author
+Author
 Developed as part of a Full-Stack development course. Focus on high-quality code, security, and user experience.

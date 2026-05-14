@@ -1,0 +1,273 @@
+// $primary-red: #cc0000;
+// $gold-color: #d4af37;
+// $text-dark: #333;
+// $border-light: #f1f1f1;
+
+// .report-card {
+//   background: white;
+//   border-radius: 20px;
+//   overflow: hidden;
+//   border: 1px solid rgba(0,0,0,0.05);
+// }
+
+// .report-header {
+//   background: linear-gradient(135deg, #fff 0%, #fdfdfd 100%);
+//   padding: 30px;
+//   border-bottom: 2px solid $border-light;
+// }
+
+// .report-title {
+//   color: $text-dark;
+//   font-weight: 800;
+//   margin: 0;
+//   font-size: 1.8rem;
+// }
+
+// .gold-divider-sm {
+//   width: 50px;
+//   height: 4px;
+//   background: $gold-color;
+//   margin-top: 8px;
+//   border-radius: 2px;
+// }
+
+// .gold-icon {
+//   font-size: 2.5rem;
+//   color: $gold-color;
+//   filter: drop-shadow(0 2px 4px rgba($gold-color, 0.3));
+// }
+
+// /* עיצוב הטבלה */
+// .premium-table {
+//   width: 100%;
+//   border-collapse: separate;
+//   border-spacing: 0;
+
+//   thead th {
+//     background: #fafafa;
+//     padding: 18px 25px;
+//     color: #888;
+//     font-weight: 600;
+//     text-transform: uppercase;
+//     font-size: 0.85rem;
+//     letter-spacing: 0.5px;
+//     border-bottom: 2px solid $border-light;
+//   }
+
+//   tbody td {
+//     padding: 20px 25px;
+//     vertical-align: middle;
+//     border-bottom: 1px solid $border-light;
+//     transition: all 0.2s;
+//   }
+// }
+
+// .row-hover:hover {
+//   background-color: rgba($primary-red, 0.02);
+  
+//   td {
+//     border-bottom-color: rgba($primary-red, 0.1);
+//   }
+// }
+
+// /* רכיבים קטנים בתוך הטבלה */
+// .badge-index {
+//   background: $light-bg;
+//   color: #777;
+//   width: 30px;
+//   height: 30px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   border-radius: 8px;
+//   font-weight: bold;
+//   font-size: 0.85rem;
+// }
+
+// .winner-name {
+//   font-weight: 600;
+//   color: $text-dark;
+//   position: relative;
+  
+//   &::after {
+//     content: '';
+//     position: absolute;
+//     bottom: -2px;
+//     right: 0;
+//     width: 0;
+//     height: 2px;
+//     background: $primary-red;
+//     transition: width 0.3s;
+//   }
+// }
+
+// .row-hover:hover .winner-name::after {
+//   width: 100%;
+// }
+
+// .email-tag {
+//   background: #f8f9fa;
+//   padding: 6px 12px;
+//   border-radius: 6px;
+//   color: #666;
+//   font-size: 0.9rem;
+//   display: inline-flex;
+//   align-items: center;
+//   border: 1px solid transparent;
+//   transition: all 0.3s;
+
+//   &:hover {
+//     border-color: $gold-color;
+//     background: white;
+//   }
+// }
+
+// .text-red { color: $primary-red; }
+
+// /* אנימציות */
+// .animate-bounce {
+//   animation: bounce 3s infinite;
+// }
+
+// @keyframes bounce {
+//   0%, 100% { transform: translateY(0); }
+//   50% { transform: translateY(-10px); }
+// }
+
+// .fade-in {
+//   animation: fadeIn 0.6s ease-out forwards;
+// }
+// משתני צבעים מהמיתוג שלך
+$brand-red: #cc0000;
+$brand-gold: #d4af37;
+$bg-light: #f8f9fa;
+$text-main: #2d3436;
+
+.report-main-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  border: none;
+  animation: slideUp 0.6s ease-out;
+}
+
+.report-header-premium {
+  background: linear-gradient(135deg, #ffffff 0%, #fef9f9 100%);
+  padding: 40px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+
+  .premium-title {
+    font-weight: 800;
+    color: $text-main;
+    font-size: 2.2rem;
+    margin: 0;
+  }
+
+  .gold-accent-line {
+    width: 60px;
+    height: 5px;
+    background: $brand-gold;
+    margin-top: 10px;
+    border-radius: 10px;
+  }
+
+  .header-icon {
+    font-size: 3rem;
+    color: rgba($brand-gold, 0.4);
+  }
+}
+
+.custom-premium-table {
+  margin: 0;
+  
+  thead th {
+    background: #fafafa;
+    color: #888;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 20px 30px;
+    border: none;
+  }
+
+  .winner-row {
+    transition: all 0.3s ease;
+    
+    td {
+      padding: 25px 30px;
+      vertical-align: middle;
+      border-bottom: 1px solid #f1f1f1;
+    }
+
+    &:hover {
+      background-color: rgba($brand-red, 0.02);
+      transform: scale(1.005);
+      
+      .index-badge {
+        background: $brand-red;
+        color: white;
+      }
+    }
+  }
+}
+
+// אלמנטים פנימיים
+.index-badge {
+  background: #eee;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.gift-icon-wrapper {
+  width: 40px;
+  height: 40px;
+  background: rgba($brand-red, 0.1);
+  color: $brand-red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.gift-name-text {
+  font-weight: 700;
+  color: $text-main;
+  font-size: 1.1rem;
+}
+
+.winner-name-highlight {
+  font-weight: 600;
+  color: #444;
+  background: linear-gradient(to bottom, transparent 60%, rgba($brand-gold, 0.2) 60%);
+}
+
+.contact-info-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f2f6;
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  color: #57606f;
+  border: 1px solid transparent;
+  transition: 0.3s;
+
+  &:hover {
+    border-color: $brand-gold;
+    background: white;
+  }
+}
+
+// אנימציה לכניסה מרשימה
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}

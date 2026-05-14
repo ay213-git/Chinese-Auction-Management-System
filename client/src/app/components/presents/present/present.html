@@ -1,0 +1,246 @@
+<!-- 
+  <div class="container my-5">
+  <div class="premium-form-wrapper mb-4 p-4 rounded shadow-sm">
+    <form [formGroup]="frmPresent">
+
+      <div class="row g-3">
+
+        <div class="col-md-2">
+          <label class="form-label fw-bold">Id</label>
+          <input type="number" class="form-control" formControlName="id" placeholder="ID">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-bold">🎁 Present Name</label>
+          <input type="text" class="form-control" formControlName="presentName" placeholder="Name">
+          <div class="text-danger small mt-1" *ngIf="frmPresent.controls['presentName'].touched && frmPresent.controls['presentName'].errors?.['required']">
+            Required field
+          </div>
+          <div class="text-danger small mt-1" *ngIf="frmPresent.controls['presentName'].touched && frmPresent.controls['presentName'].errors?.['minlength']">
+            Must be at least 2 letters
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-bold">Category</label>
+          <select class="form-select" formControlName="category">
+            <option value="">No category</option>
+            <option *ngFor="let c of categories" [ngValue]="c">{{ c }}</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-bold">👤 Donor</label>
+          <select class="form-select" formControlName="donor">
+            <option value="">Select donor</option>
+            <option *ngFor="let donor of listDonor" [ngValue]="donor.id">{{ donor.name }}</option>
+          </select>
+          <div class="text-danger small mt-1" *ngIf="frmPresent.controls['donor'].touched && frmPresent.controls['donor'].errors?.['required']">
+            Required field
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-bold">💰 Price</label>
+          <input type="number" class="form-control" formControlName="price" placeholder="Price">
+          <div class="text-danger small mt-1" *ngIf="frmPresent.controls['price'].touched && frmPresent.controls['price'].errors?.['required']">
+            Required field
+          </div>
+          <div class="text-danger small mt-1" *ngIf="frmPresent.controls['price'].touched && frmPresent.controls['price'].errors?.['min']">
+            Minimum price is 10
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-12">
+          <label class="form-label fw-bold">📝 Description</label>
+          <textarea class="form-control" formControlName="description" rows="3" placeholder="Description"></textarea>
+        </div>
+      </div>
+      <div class="row mt-3">
+        
+      <div class="col-12">
+        <label class="form-label fw-bold">🖼️ Image</label>
+        <select class="form-select" formControlName="imagePath">
+          <option value="">No image</option>
+          <option *ngFor="let img of imageList" [value]="img">{{ img }}</option>
+        </select>
+        <div class="mt-2" *ngIf="frmPresent.value.imagePath">
+          <img [src]="'assets/images/' + frmPresent.value.imagePath" alt="Gift image" width="150">
+        </div>
+      </div>
+    </div>
+
+
+      <div class="d-flex justify-content-end mt-3">
+        <button type="button" class="btn btn-premium" (click)="savePresent()" [disabled]="frmPresent.invalid">
+          💾 Save
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div> -->
+<div class="ezar-form-container" dir="rtl">
+    <div class="ezar-image-preview-header" *ngIf="frmPresent.value.imagePath">
+        <img [src]="'assets/images/' + frmPresent.value.imagePath" alt="Gift preview">
+        <div class="image-overlay-gradient"></div>
+    </div>
+
+    <div class="ezar-header">
+        <div class="ezar-heart" *ngIf="!frmPresent.value.imagePath">
+            <i class="bi bi-heart-fill"></i>
+        </div>
+        <h2 class="ezar-title">{{ id > 0 ? 'מעדכנים את הפרטים...' : 'הוספת מתנה חדשה' }}</h2>
+        <div class="ezar-line"></div>
+    </div>
+
+    <form [formGroup]="frmPresent" class="ezar-form-body">
+        <div class="row g-3">
+            <!-- <div class="col-12 mb-3">
+                <label class="ezar-label">בחר תמונה למתנה</label>
+                <select class="ezar-input select-styled" formControlName="imagePath">
+                    <option value="">ללא תמונה</option>
+                    <option *ngFor="let img of imageList" [value]="img">{{ img }}</option>
+                </select>
+            </div> -->
+
+            <div class="col-12">
+                <label class="ezar-label">שם המתנה</label>
+                <input type="text" class="ezar-input" formControlName="presentName" placeholder="למשל: מטבח אינסייד">
+                <div class="text-danger small mt-1" *ngIf="frmPresent.controls['presentName'].touched && frmPresent.controls['presentName'].errors?.['required']">
+                  Required field
+                </div>
+                <div class="text-danger small mt-1" *ngIf="frmPresent.controls['presentName'].touched && frmPresent.controls['presentName'].errors?.['minlength']">
+                  Must be at least 2 letters
+                </div>
+              </div>
+
+            <div class="col-md-6">
+                <label class="ezar-label">תורם</label>
+                <select class="ezar-input" formControlName="donor">
+                    <option value="">בחר תורם</option>
+                    <option *ngFor="let donor of listDonor" [ngValue]="donor.id">{{ donor.name }}</option>
+                </select>
+                <div class="text-danger small mt-1" *ngIf="frmPresent.controls['donor'].touched && frmPresent.controls['donor'].errors?.['required']">
+                  Required field
+                </div>
+            </div>
+            
+
+            <div class="col-md-6">
+                <label class="ezar-label">שווי (₪)</label>
+                <input type="number" class="ezar-input" formControlName="price">
+                <div class="text-danger small mt-1" *ngIf="frmPresent.controls['price'].touched && frmPresent.controls['price'].errors?.['required']">
+                  Required field
+                </div>
+                <div class="text-danger small mt-1" *ngIf="frmPresent.controls['price'].touched && frmPresent.controls['price'].errors?.['min']">
+                  Minimum price is 10
+                </div>
+            </div>
+        </div>
+        
+          <div class="row mt-6">
+        <div class="col-md-6">
+          <label class="ezar-label">Description</label>
+          <textarea class="ezar-input" formControlName="description" rows="3" placeholder="Description"></textarea>
+        </div>
+        <div class="col-md-6">
+                <label class="ezar-label">בחר תמונה למתנה</label>
+                <select class="ezar-input select-styled" formControlName="imagePath">
+                    <option value="">ללא תמונה</option>
+                    <option *ngFor="let img of imageList" [value]="img">{{ img }}</option>
+                </select>
+            </div>
+      </div>
+
+        <div class="ezar-footer">
+            <button type="button" class="btn-ezar-cancel" (click)="resetForm()">ביטול</button>
+            <button type="button" class="btn-ezar-submit" (click)="savePresent()" [disabled]="frmPresent.invalid">
+                <span>{{ id > 0 ? 'עדכן עכשיו' : 'אני רוצה להוסיף' }}</span>
+                <i class="bi bi-arrow-left"></i>
+            </button>
+        </div>
+      
+    
+    </form>
+</div>
+<!-- <div class="ezar-form-container" dir="rtl">
+    <div class="ezar-header">
+        <div class="ezar-heart">
+            <i class="bi bi-heart-fill"></i>
+        </div>
+        <h2 class="ezar-title">{{ id > 0 ? 'מעדכנים את הפרטים...' : 'אופס, טרם הוספת מתנה' }}</h2>
+        <div class="ezar-line"></div>
+    </div>
+
+    <form [formGroup]="frmPresent" class="ezar-form-body">
+        <div class="row g-3">
+            <div class="col-12">
+                <label class="ezar-label">שם המתנה שחלמת עליה</label>
+                <input type="text" class="ezar-input" formControlName="presentName" placeholder="למשל: רכב, חופשה...">
+                <div class="text-danger small mt-1" *ngIf="frmPresent.controls['presentName'].touched && frmPresent.controls['presentName'].errors?.['required']">
+            Required field
+          </div>
+          <div class="text-danger small mt-1" *ngIf="frmPresent.controls['presentName'].touched && frmPresent.controls['presentName'].errors?.['minlength']">
+            Must be at least 2 letters
+          </div>
+              </div>
+              <div class="col-md-6">
+          <label class="ezar-label">👤 Donor</label>
+          <select class="ezar-input" formControlName="donor">
+            <option value="">Select donor</option>
+            <option *ngFor="let donor of listDonor" [ngValue]="donor.id">{{ donor.name }}</option>
+          </select>
+          <div class="text-danger small mt-1" *ngIf="frmPresent.controls['donor'].touched && frmPresent.controls['donor'].errors?.['required']">
+            Required field
+          </div>
+        </div>
+
+            <div class="col-md-6">
+                <label class="ezar-label">קטגוריה</label>
+                <select class="ezar-input" formControlName="category">
+                    <option value="">בחר קטגוריה</option>
+                    <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="ezar-label">שווי (₪)</label>
+                <input type="number" class="ezar-input" formControlName="price">
+                <div class="text-danger small mt-1" *ngIf="frmPresent.controls['price'].touched && frmPresent.controls['price'].errors?.['required']">
+            Required field
+          </div>
+          <div class="text-danger small mt-1" *ngIf="frmPresent.controls['price'].touched && frmPresent.controls['price'].errors?.['min']">
+            Minimum price is 10
+          </div>
+            </div>
+
+            <div class="col-12">
+                <label class="ezar-label">תיאור קצר</label>
+                <textarea class="ezar-input" formControlName="description" rows="2"></textarea>
+            </div>
+            <div class="col-12">
+        <label class="form-label fw-bold"> Image</label>
+        <select class="form-select" formControlName="imagePath">
+          <option value="">No image</option>
+          <option *ngFor="let img of imageList" [value]="img">{{ img }}</option>
+        </select>
+        <span class="mt-2" *ngIf="frmPresent.value.imagePath">
+          <img [src]="'assets/images/' + frmPresent.value.imagePath" alt="Gift image" width="150">
+        </span>
+      </div>
+    
+        </div>
+
+        <div class="ezar-footer">
+            <button type="button" class="btn-ezar-cancel" (click)="resetForm()">ביטול</button>
+            <button type="button" class="btn-ezar-submit" (click)="savePresent()" [disabled]="frmPresent.invalid">
+                <span>{{ id > 0 ? 'עדכן עכשיו' : 'אני רוצה להוסיף' }}</span>
+                <i class="bi bi-arrow-left"></i>
+            </button>
+        </div>
+    </form>
+</div> -->

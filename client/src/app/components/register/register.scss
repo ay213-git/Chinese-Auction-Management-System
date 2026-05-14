@@ -1,0 +1,198 @@
+// /* Style for the form container */
+// .form-container {
+//   background-color: #121212; /* Dark background */
+//   color: white;
+//   padding: 40px;
+//   border-radius: 8px;
+//   width: 400px;
+//   margin: 100px auto;
+//   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+// }
+
+// .input-group {
+//   margin-bottom: 20px;
+// }
+
+// input {
+//   width: 100%;
+//   padding: 12px;
+//   background-color: #333;
+//   color: white;
+//   border: 1px solid #444;
+//   border-radius: 4px;
+//   font-size: 16px;
+// }
+
+// input:focus {
+//   outline: none;
+//   border-color: #6200ea;
+// }
+
+// button {
+//   background-color: #6200ea;
+//   color: white;
+//   width: 100%;
+//   padding: 14px;
+//   border: none;
+//   font-size: 16px;
+//   border-radius: 4px;
+//   cursor: pointer;
+// }
+
+// button:hover {
+//   background-color: #3700b3;
+// }
+
+// small {
+//   font-size: 12px;
+//   color: red;
+//   display: block;
+//   margin-top: 5px;
+// }
+
+// input::placeholder {
+//   color: #bbb;
+// }
+
+// label {
+//   font-size: 14px;
+//   margin-bottom: 5px;
+//   display: block;
+//   color: #ddd;
+// }
+$vibrant-orange: #ff5e62;
+$deep-berry: #8b1313;
+$warm-cream: #fdfaf7;
+
+.login-page-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $deep-berry 0%, $vibrant-orange 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  direction: rtl;
+  font-family: 'Assistant', sans-serif;
+}
+
+.auth-card {
+  background-color: $warm-cream; 
+  width: 90%;
+  max-width: 480px;
+  border-radius: 40px;
+  padding: 15px;
+  z-index: 10;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  
+  &.animate-fade-in {
+    animation: fadeInUp 0.8s ease-out;
+  }
+}
+
+.inner-dashed-border {
+  border: 2px dashed rgba($deep-berry, 0.2);
+  border-radius: 30px;
+  padding: 40px 30px;
+}
+
+.auth-title {
+  font-weight: 800;
+  color: $deep-berry;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.input-group-custom {
+  margin-bottom: 15px;
+  
+  .error-msg {
+    color: $deep-berry;
+    font-size: 0.8rem;
+    padding-right: 10px;
+    margin-top: 4px;
+    height: 15px; // מונע קפיצות של הטופס כשהודעה מופיעה
+  }
+}
+
+.custom-control {
+  width: 100%;
+  border-radius: 15px;
+  border: 1px solid rgba($deep-berry, 0.1);
+  padding: 14px 20px;
+  font-size: 1.1rem;
+  background-color: white;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+
+  &:focus {
+    box-shadow: 0 0 15px rgba($vibrant-orange, 0.2);
+    border-color: $vibrant-orange;
+    outline: none;
+    transform: translateY(-2px);
+  }
+}
+
+.btn-primary-action {
+  background: linear-gradient(90deg, $vibrant-orange, #ff8c61);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  width: 80%;
+  padding: 12px 30px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba($vibrant-orange, 0.3);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 15px 25px rgba($vibrant-orange, 0.4);
+  }
+
+  &:disabled {
+    filter: grayscale(0.8);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// אנימציות
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// רקע דקורטיבי
+.background-decor {
+  position: absolute;
+  inset: 0;
+  
+  .pattern-dots {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    width: 150px;
+    height: 150px;
+    background-image: radial-gradient(rgba(255,255,255,0.2) 2px, transparent 2px);
+    background-size: 20px 20px;
+  }
+
+  .soft-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  }
+}

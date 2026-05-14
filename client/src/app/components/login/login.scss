@@ -1,0 +1,184 @@
+
+// }
+// הגדרות צבעים
+$vibrant-orange: #ff5e62;  // הכתום מהזכייה
+$deep-berry: #8b1313;      // הבורדו הקלאסי
+$warm-cream: #fdfaf7;      // צבע השמנת
+
+.login-page-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $deep-berry 0%, $vibrant-orange 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  direction: rtl;
+}
+
+
+.auth-card {
+  background-color: $warm-cream; 
+  width: 100%;
+  max-width: 480px;
+  border-radius: 40px; // המבנה המעוגל
+  padding: 15px; // ריווח עבור המסגרת המקווקוות
+  z-index: 10;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+.inner-dashed-border {
+  // המסגרת המקווקוות מהתמונה ששלחת
+  border: 2px dashed rgba($deep-berry, 0.3);
+  border-radius: 30px;
+  padding: 40px 30px;
+}
+
+.auth-title {
+  font-weight: 800;
+  color: $deep-berry;
+  font-size: 2.2rem;
+  margin-bottom: 2.5rem;
+}
+
+.custom-control {
+  border-radius: 15px;
+  border: 1px solid rgba($deep-berry, 0.1);
+  padding: 14px 20px;
+  font-size: 1.1rem;
+  background-color: white;
+
+  &:focus {
+    box-shadow: 0 0 0 4px rgba($vibrant-orange, 0.1);
+    border-color: $vibrant-orange;
+    outline: none;
+  }
+}
+
+.btn-primary-action {
+  background: linear-gradient(90deg, $vibrant-orange, #ff8c61);
+  color: white;
+  border: none;
+  border-radius: 50px; // צורת גלולה
+  width: 75%;
+  padding: 12px 30px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba($vibrant-orange, 0.3);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba($vibrant-orange, 0.4);
+  }
+}
+
+// רקע דקורטיבי
+.background-decor {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  
+  .pattern-dots {
+    position: absolute;
+    top: 10%;
+    left: 5%;
+    width: 120px;
+    height: 120px;
+    background-image: radial-gradient(rgba(255,255,255,0.2) 2px, transparent 2px);
+    background-size: 20px 20px;
+  }
+
+  .soft-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+// אנימציות כניסה
+@keyframes cardEntrance {
+  from { 
+    opacity: 0; 
+    transform: scale(0.9) translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1) translateY(0); 
+  }
+}
+
+@keyframes titleSlide {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes subtleFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+
+
+.auth-card {
+  // ... (הגדרות קודמות)
+  animation: cardEntrance 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.auth-title {
+  // ... (הגדרות קודמות)
+  animation: titleSlide 0.6s ease-out 0.3s both;
+}
+
+.inner-dashed-border {
+  // ... (הגדרות קודמות)
+  transition: border-color 0.3s ease;
+  &:hover {
+    border-color: rgba($vibrant-orange, 0.5);
+  }
+}
+
+.custom-control {
+  // ... (הגדרות קודמות)
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:focus {
+    transform: translateY(-2px); // הרמה קלה בזמן כתיבה
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  }
+}
+
+.btn-primary-action {
+  // ... (הגדרות קודמות)
+  &:active {
+    transform: scale(0.95); // אפקט לחיצה (Feedback)
+  }
+}
+
+// אנימציה לכדור ה"גלו" ברקע
+.soft-glow {
+  // ... (הגדרות קודמות)
+  animation: subtleFloat 6s ease-in-out infinite;
+}
+
+// השהיית כניסה לשדות הקלט (Stagger Effect)
+.form-group:nth-child(1) { animation: titleSlide 0.6s ease-out 0.4s both; }
+.form-group:nth-child(2) { animation: titleSlide 0.6s ease-out 0.5s both; }
+.btn-primary-action { animation: titleSlide 0.6s ease-out 0.6s both; }

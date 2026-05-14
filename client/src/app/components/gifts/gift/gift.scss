@@ -1,0 +1,153 @@
+
+$ezar-red: #8b1313; // אדום בורדו עמוק
+$ezar-bg: #fdfaf7;  // רקע שמנת בהיר
+$text-dark: #3a1e1e;
+
+.gift-detail-wrapper {
+  background: #fff;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid #f0e6e6;
+}
+
+.breadcrumb-nav {
+  font-size: 0.95rem;
+  direction: rtl;
+}
+
+.gift-main-title {
+  color: $text-dark;
+  font-weight: 800;
+  font-size: 2.8rem;
+  margin: 0;
+}
+
+.english-title {
+  color: #555;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.gift-image-section {
+  background-color: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  .main-gift-img {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.4s ease;
+    &:hover {
+      transform: scale(1.02);
+    }
+  }
+}
+
+.description-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #4a4a4a;
+}
+
+.price-highlight {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+  
+  .price-label {
+    font-size: 1.1rem;
+    color: #888;
+    margin-left: 10px;
+  }
+  
+  .price-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: $ezar-red;
+  }
+}
+
+.btn-primary-ezar {
+  background-color: $ezar-red;
+  border: none;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba($ezar-red, 0.3);
+
+  &:hover {
+    background-color: darken($ezar-red, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba($ezar-red, 0.4);
+  }
+}
+
+.winner-alert {
+  background-color: #fff4f4;
+  border: 2px dashed $ezar-red;
+}
+
+// התאמה למובייל
+@media (max-width: 768px) {
+  .gift-main-title { font-size: 2rem; }
+  .content-section { padding: 2rem !important; }
+}
+
+
+
+
+
+
+
+.quantity-selector-container {
+  .stepper-wrapper {
+    background: #fff;
+    border: 1px solid #f0e6e6; // מסגרת עדינה
+    border-radius: 50px;       // צורת גלולה
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    min-width: 160px;
+  }
+
+  .step-btn {
+    background: transparent;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+
+    &.plus { color: $ezar-red; }  // אדום בורדו עמוק
+    &.minus { color: $ezar-red; }
+
+    &:hover {
+      background-color: #f8f8f8;
+    }
+  }
+
+  .quantity-display {
+    font-size: 1.4rem;
+    color: $text-dark;
+    min-width: 30px;
+    text-align: center;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

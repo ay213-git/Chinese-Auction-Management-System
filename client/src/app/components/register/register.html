@@ -1,0 +1,97 @@
+<!-- 
+<div class="form-container">
+  <form [formGroup]="frmRegister" (ngSubmit)="register()">
+    <div class="input-group">
+      <label for="userName">Username</label>
+      <input id="userName" formControlName="userName" type="text" placeholder="Enter your username" />
+      <div *ngIf="frmRegister.get('userName')?.invalid && frmRegister.get('userName')?.touched">
+        <small *ngIf="frmRegister.get('userName')?.hasError('required')">Username is required.</small>
+        <small *ngIf="frmRegister.get('userName')?.hasError('pattern')">Username must contain letters only.</small>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="email">Email</label>
+      <input id="email" formControlName="email" type="email" placeholder="Enter email" />
+      <div *ngIf="frmRegister.get('email')?.invalid && frmRegister.get('email')?.touched">
+        <small *ngIf="frmRegister.get('email')?.hasError('required')">Email is required.</small>
+        <small *ngIf="frmRegister.get('email')?.hasError('email')">Please enter a valid email address.</small>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="phone">Phone</label>
+      <input id="phone" formControlName="phone" type="text" placeholder="Enter phone number" />
+      <div *ngIf="frmRegister.get('phone')?.invalid && frmRegister.get('phone')?.touched">
+        <small *ngIf="frmRegister.get('phone')?.hasError('required')">Phone number is required.</small>
+        <small *ngIf="frmRegister.get('phone')?.hasError('minlength')">Phone number must be exactly 10 digits.</small>
+        <small *ngIf="frmRegister.get('phone')?.hasError('pattern')">Phone number must start with 05 and contain 10 digits.</small>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input id="password" formControlName="password" type="password" placeholder="Enter password" />
+      <div *ngIf="frmRegister.get('password')?.invalid && frmRegister.get('password')?.touched">
+        <small *ngIf="frmRegister.get('password')?.hasError('required')">Password is required.</small>
+        <small *ngIf="frmRegister.get('password')?.hasError('minlength')">Password must be at least 6 characters.</small>
+        <small *ngIf="frmRegister.get('password')?.hasError('pattern')">Password must contain numbers only.</small>
+      </div>
+    </div>
+    <button type="submit" [disabled]="frmRegister.invalid">Register</button>
+  </form>
+</div> -->
+<div class="login-page-container">
+  <div class="background-decor">
+    <div class="pattern-dots"></div>
+    <div class="soft-glow"></div>
+  </div>
+
+  <div class="auth-card animate-fade-in">
+    <div class="inner-dashed-border">
+      <h2 class="auth-title text-center">היי, טוב לראות אותך!</h2>
+
+      <form [formGroup]="frmRegister" (ngSubmit)="register()" class="d-flex flex-column gap-3">
+        
+        <div class="input-group-custom">
+          <input id="userName" formControlName="userName" type="text" 
+                 placeholder="שם משתמש" class="custom-control" />
+          <div class="error-msg" *ngIf="frmRegister.get('userName')?.invalid && frmRegister.get('userName')?.touched">
+            <small *ngIf="frmRegister.get('userName')?.hasError('required')">חובה להזין שם משתמש</small>
+            <small *ngIf="frmRegister.get('userName')?.hasError('pattern')">אותיות בלבד</small>
+          </div>
+        </div>
+
+        <div class="input-group-custom">
+          <input id="email" formControlName="email" type="email" 
+                 placeholder="אימייל" class="custom-control" />
+          <div class="error-msg" *ngIf="frmRegister.get('email')?.invalid && frmRegister.get('email')?.touched">
+            <small *ngIf="frmRegister.get('email')?.hasError('required')">חובה להזין אימייל</small>
+            <small *ngIf="frmRegister.get('email')?.hasError('email')">כתובת אימייל לא תקינה</small>
+          </div>
+        </div>
+
+        <div class="input-group-custom">
+          <input id="phone" formControlName="phone" type="text" 
+                 placeholder="מספר טלפון" class="custom-control" />
+          <div class="error-msg" *ngIf="frmRegister.get('phone')?.invalid && frmRegister.get('phone')?.touched">
+            <small *ngIf="frmRegister.get('phone')?.hasError('required')">חובה להזין טלפון</small>
+            <small *ngIf="frmRegister.get('phone')?.hasError('pattern')">מספר לא תקין (05XXXXXXXX)</small>
+          </div>
+        </div>
+
+        <div class="input-group-custom">
+          <input id="password" formControlName="password" type="password" 
+                 placeholder="סיסמה (מספרים בלבד)" class="custom-control" />
+          <div class="error-msg" *ngIf="frmRegister.get('password')?.invalid && frmRegister.get('password')?.touched">
+            <small *ngIf="frmRegister.get('password')?.hasError('required')">חובה להזין סיסמה</small>
+            <small *ngIf="frmRegister.get('password')?.hasError('minlength')">לפחות 6 תווים</small>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn-primary-action" [disabled]="frmRegister.invalid">
+            בוא/י נתחיל
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

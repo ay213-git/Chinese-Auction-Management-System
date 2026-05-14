@@ -1,0 +1,68 @@
+<!-- 
+<div class="d-flex justify-content-between mb-3">
+  <select class="form-select w-auto" [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+    <option value="">כל הקטגוריות</option>
+    <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+  </select>
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-md-6 col-lg-4" *ngFor="let p of gifts$ | async; trackBy: trackById">
+    <div class="card h-100 present-card position-relative" (click)="goToGiftDetails(p.id || 0)">
+      <div class="card-header gradient-header">
+        <h5 class="card-title mb-0 shine-title">{{ p.name }}</h5>
+      </div>
+
+      <div class="card-body">
+        <p class="card-text mb-3 description">{{ p.description }}</p>
+        <span class="price fw-bold">{{ p.price }} ₪</span>
+      </div>
+      <img 
+  *ngIf="p.imagePath"
+  [src]="'/assets/images/' + p.imagePath"
+  width="200">
+
+
+      <div class="hover-overlay"></div>
+    </div>
+  </div>
+</div> -->
+<div class="container mt-5 px-4">
+  <div class="category-filter-bar mb-5 d-flex align-items-center gap-3">
+    <div class="fw-bold"> selected by Category:</div>
+    <select class="form-select category-select shadow-sm" [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+      <option value="">כל המתנות</option>
+      <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+    </select>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let p of gifts$ | async; trackBy: trackById">
+      <div class="gift-card" (click)="goToGiftDetails(p.id || 0)">
+        
+        <div class="gift-image-wrapper">
+          <img *ngIf="p.imagePath" [src]="'/assets/images/' + p.imagePath" class="gift-img">
+          <div class="gift-badge" *ngIf="p.price">{{ p.price }} ₪</div>
+        </div>
+
+        <div class="gift-content text-center">
+          <h5 class="gift-title">{{ p.name }}</h5>
+          <p class="gift-description text-muted">{{ p.description }}</p>
+        </div>
+<div class="gift-footer">
+  <button class="btn-add-to-cart">
+    <span class="btn-text">לחץ להוספה לסל</span>
+    <i class="bi bi-plus-circle-fill ms-2"></i>
+  </button>
+</div>
+        <!-- <div class="gift-footer">
+          <div class="quantity-selector">
+             <button class="qty-btn">+</button>
+             <span class="qty-val">0</span>
+             <button class="qty-btn">-</button>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</div>
