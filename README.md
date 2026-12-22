@@ -95,7 +95,5 @@ Developed as part of a Full-Stack development course. Focus on high-quality code
 <img width="751" height="239" alt="image" src="https://github.com/user-attachments/assets/1384618e-fb36-4518-be59-4249dabfc9ac" />
 
 <img width="943" height="439" alt="image" src="https://github.com/user-attachments/assets/386114be-5cdf-4fac-b8ac-7a884c0136e2" />
-<img width="472" height="181" alt="image" src="https://github.com/user-attachments/assets/14c71931-0fc2-4654-aff9-e8efd2656e8a" />
-<img width="937" height="421" alt="image" src="https://github.com/user-attachments/assets/28607bf2-e995-4923-8ce6-25361b20b806" />
 
 ![Uploading image.png…]()
