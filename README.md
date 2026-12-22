@@ -87,3 +87,15 @@ Run ng serve to view the application in your browser.
 
 Author
 Developed as part of a Full-Stack development course. Focus on high-quality code, security, and user experience.
+<img width="1885" height="874" alt="image" src="https://github.com/user-attachments/assets/6bff6f53-5053-4405-bca3-7f2b8bd44c94" />
+<img width="1884" height="873" alt="image" src="https://github.com/user-attachments/assets/f3861e26-8bc8-4b07-9964-5da30a20f445" />
+
+<img width="922" height="439" alt="image" src="https://github.com/user-attachments/assets/6952f5f8-9290-4ab7-a3a9-6744cf3ec6f3" />
+
+<img width="751" height="239" alt="image" src="https://github.com/user-attachments/assets/1384618e-fb36-4518-be59-4249dabfc9ac" />
+
+<img width="943" height="439" alt="image" src="https://github.com/user-attachments/assets/386114be-5cdf-4fac-b8ac-7a884c0136e2" />
+<img width="472" height="181" alt="image" src="https://github.com/user-attachments/assets/14c71931-0fc2-4654-aff9-e8efd2656e8a" />
+<img width="937" height="421" alt="image" src="https://github.com/user-attachments/assets/28607bf2-e995-4923-8ce6-25361b20b806" />
+
+![Uploading image.png…]()
