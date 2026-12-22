@@ -96,4 +96,3 @@ Developed as part of a Full-Stack development course. Focus on high-quality code
 
 <img width="943" height="439" alt="image" src="https://github.com/user-attachments/assets/386114be-5cdf-4fac-b8ac-7a884c0136e2" />
 
-![Uploading image.png…]()
