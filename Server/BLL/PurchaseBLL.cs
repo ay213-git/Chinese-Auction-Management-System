@@ -91,6 +91,9 @@ public class PurchaseBLL : IPurchaseBLL
         try
         {
             _logger.LogInformation("Update Purchase | PurchaseId={PurchaseId}", id);
+            var existing = await _purchaseDal.GetById(id);
+            if (existing.UserId != dto.UserId)
+                throw new UnauthorizedAccessException("Not your purchase");
 
             var gift = await _giftDal.Get(dto.GiftId);
             if (gift == null)
